@@ -1,10 +1,10 @@
 import { Account } from '../../domain/account.js';
-import type { AccountRepositoryPort } from '../ports/account-repository.port.js';
+import { AccountRepositoryPort } from '../ports/account-repository.port.js';
 import type { TransferMoneyInput } from '../types/transfer-money.types.js';
 
 import { TransferMoneyUseCase } from './transfer-money.use-case.js';
 
-class FakeAccountRepository implements AccountRepositoryPort {
+class FakeAccountRepository extends AccountRepositoryPort {
   transferId: string | null = 'transfer-id';
   accounts = new Map<string, Account>();
 

@@ -1,3 +1,4 @@
+import { NestApplicationContextOptions } from '@nestjs/common/interfaces/nest-application-context-options.interface.js';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { Logger } from 'nestjs-pino';
@@ -9,7 +10,9 @@ import { setupSwagger } from './docs/swagger.js';
 import { HealthService } from './modules/health/health.service.js';
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule, { bufferLogs: true });
+  const options = new NestApplicationContextOptions();
+  options.bufferLogs = true;
+  const app = await NestFactory.create(AppModule, options);
   const config = app.get(ConfigService<EnvironmentVariables, true>);
   const logger = app.get<Logger>(Logger);
   app.useLogger(logger);
