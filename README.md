@@ -1,5 +1,11 @@
 # Modular Backend Starter
 
+## Desarrollo diario
+
+Al finalizar cada tarea ejecutá `npm run check`. ESLint y Prettier revisan los archivos nuevos y modificados, incluidos los preparados para commit. Sin .git revisan todo el proyecto. TypeScript siempre verifica el proyecto con `tsc --noEmit`.
+
+En desarrollo local, solo creá, modificá o ejecutá pruebas por pedido explícito del usuario. Esto incluye pruebas unitarias, de integración, arquitectura y E2E. Las pautas de testing de esta guía aplican únicamente en ese caso. GitHub Actions conserva las pruebas automáticas. Reservá el build para pedidos explícitos o cambios que lo justifiquen, como configuración, estructura o dependencias. La instalación y la auditoría no forman parte del cierre diario.
+
 Backend modular construido con **NestJS, TypeScript strict, Prisma y PostgreSQL**.
 
 ## Inicio rápido
@@ -745,7 +751,7 @@ El proyecto utiliza:
 - GitHub Actions;
 - Dependabot.
 
-Antes de integrar cambios deben pasar:
+GitHub Actions incluye estos controles en CI y ejecuta las pruebas de arquitectura por separado.
 
 ```bash
 npm run lint
@@ -831,11 +837,7 @@ Verificar:
 - Swagger refleja cambios HTTP;
 - errores usan el formato estándar;
 - logs no exponen información sensible;
-- tests relevantes fueron agregados;
-- lint pasa;
-- typecheck pasa;
-- tests pasan;
-- build pasa.
+- pasa `npm run check`.
 
 El código no está terminado solamente porque funciona.
 

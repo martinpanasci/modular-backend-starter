@@ -1,5 +1,11 @@
 # Modular Backend Starter · Guía del servidor
 
+## Desarrollo diario
+
+Al finalizar cada tarea ejecutá `npm run check`. ESLint y Prettier revisan los archivos nuevos y modificados, incluidos los preparados para commit. Sin .git revisan todo el proyecto. TypeScript siempre verifica el proyecto con `tsc --noEmit`.
+
+En desarrollo local, solo creá, modificá o ejecutá pruebas por pedido explícito del usuario. Esto incluye pruebas unitarias, de integración, arquitectura y E2E. Las pautas de testing de esta guía aplican únicamente en ese caso. GitHub Actions conserva las pruebas automáticas. Reservá el build para pedidos explícitos o cambios que lo justifiquen, como configuración, estructura o dependencias. La instalación y la auditoría no forman parte del cierre diario.
+
 Trabajá en la raíz del servidor. Consultá [README](README.md) para la instalación, [módulos](src/modules/README.md) para ejemplos y [base de datos](src/database/README.md) para Prisma. Esta guía define las reglas del repositorio. Los ejemplos de negocio son ilustrativos.
 
 ## 1. Principios
@@ -79,6 +85,5 @@ TypeScript estricto, tipos de entrada y salida claros, nombres en inglés y arch
 
 ## 14. Antes de entregar
 
-- Ejecutá desde la raíz `npm ci`, `npm run prisma:generate`, `npm audit --audit-level=high`, `npm run lint` (incluye pruebas de arquitectura), `npm run typecheck`, `npm test`, `npm run test:e2e` y `npm run build`.
-- Verificá contratos, documentación, migraciones y pruebas pertinentes. Informá qué quedó sin validar.
+- Ejecutá `npm run check` desde la raíz. Revisá contratos, documentación y migraciones pertinentes. Informá qué quedó sin validar.
 - Conservá CI y Dependabot en `.github/` de la raíz y Husky en `.husky/`. No modifiques el cliente como parte de un cambio exclusivo del servidor.
