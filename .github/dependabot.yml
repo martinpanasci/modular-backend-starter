@@ -1,14 +1,14 @@
 ﻿version: 2
 updates:
   - package-ecosystem: npm
-    directory: "/server"
+    directory: '/'
     schedule:
       interval: weekly
     groups:
       nestjs:
-        patterns: ["@nestjs/*"]
+        patterns: ['@nestjs/*']
       prisma:
-        patterns: ["prisma", "@prisma/*"]
+        patterns: ['prisma', '@prisma/*']
   - package-ecosystem: github-actions
     directory: /
     schedule:

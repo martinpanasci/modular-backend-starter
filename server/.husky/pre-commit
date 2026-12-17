@@ -1,2 +1,0 @@
-cd server || exit 1
-npx --no-install lint-staged
