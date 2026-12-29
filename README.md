@@ -14,9 +14,15 @@ Usá la versión de Node.js indicada en `.nvmrc`. Ejecutá los comandos desde la
 
 ```bash
 npm ci
-# Copiá .env.example a .env y configurá PostgreSQL.
 npm run dev
 ```
+
+El servidor arranca sin archivo `.env` en todos los entornos. Usa el puerto 4000 salvo que definas `PORT`. El origen predeterminado del frontend es http://localhost:3000. Swagger está en /docs fuera de producción.
+
+- GET /api/health/live devuelve 200 si el servidor responde.
+- GET /api/health/ready devuelve 503 si PostgreSQL está sin configurar o inaccesible. Cada solicitud vuelve a comprobar la conexión y devuelve 200 cuando la consulta funciona.
+
+Para usar PostgreSQL, copiá `.env.example` a `.env` si todavía no existe, configurá `DATABASE_URL` y reiniciá el servidor. Una URL mal formada sigue siendo un error de configuración. Si la base vuelve a estar disponible con la misma URL, no hace falta reiniciar.
 
 El único módulo funcional es `health`. No se requieren tablas para verificar la conexión. Los pedidos son ejemplos de diseño, sin rutas ni modelos implementados.
 

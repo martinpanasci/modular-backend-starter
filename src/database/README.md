@@ -2,6 +2,8 @@
 
 Importá `DatabaseModule` en los módulos que necesiten persistencia. Es el único proveedor de `PrismaService` y administra la desconexión durante el cierre.
 
+Si falta `DATABASE_URL`, el proveedor devuelve `null`. En los adaptadores usá `@Inject(PrismaService)` con el tipo `PrismaService | null` y comprobá la disponibilidad antes de consultar.
+
 No contiene queries específicas de negocio. Los repositories pertenecen al módulo dueño del dominio:
 
 ```text

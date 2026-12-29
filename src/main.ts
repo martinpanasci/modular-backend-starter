@@ -18,7 +18,8 @@ async function bootstrap(): Promise<void> {
   app.useLogger(logger);
   configureApplication(app, config);
 
-  if (config.get('NODE_ENV', { infer: true }) !== 'production') {
+  const swaggerEnabled = config.get('NODE_ENV', { infer: true }) !== 'production';
+  if (swaggerEnabled) {
     setupSwagger(app);
   }
 
@@ -27,15 +28,22 @@ async function bootstrap(): Promise<void> {
 
   await app.listen(port);
 
-  logger.log(`[READY] Backend: ${apiUrl}`);
-  logger.log(`[LIVE] ${apiUrl}/health/live`);
+  const health = app.get(HealthService);
+  logger.log(`[SERVER] ${apiUrl}`);
+  logger.log(`[HEALTH] ${health.live().status.toUpperCase()} ${apiUrl}/health/live`);
   logger.log(`[READINESS] ${apiUrl}/health/ready`);
+  if (swaggerEnabled) logger.log(`[SWAGGER] http://localhost:${String(port)}/docs`);
+
+  if (!config.get('DATABASE_URL', { infer: true })) {
+    logger.warn('[DATABASE] PostgreSQL sin configurar (falta DATABASE_URL)');
+    return;
+  }
 
   try {
-    await app.get(HealthService).ready();
-    logger.log('[DATABASE] PostgreSQL ready');
+    await health.ready();
+    logger.log('[DATABASE] PostgreSQL conectado');
   } catch {
-    logger.warn('[DATABASE] PostgreSQL unavailable; readiness endpoint will return 503');
+    logger.warn('[DATABASE] PostgreSQL sin conexión');
   }
 }
 

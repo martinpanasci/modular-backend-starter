@@ -13,13 +13,15 @@ const corsOriginsSchema = z
 
 export const environmentSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().min(1).max(65_535).default(3001),
+  PORT: z.coerce.number().int().min(1).max(65_535).default(4000),
   DATABASE_URL: z
     .url()
     .refine(
       (value) => value.startsWith('postgresql://') || value.startsWith('postgres://'),
       'DATABASE_URL must use the PostgreSQL protocol',
-    ),
+    )
+    .or(z.literal(''))
+    .optional(),
   CORS_ORIGINS: corsOriginsSchema,
 });
 
